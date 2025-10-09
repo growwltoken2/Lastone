@@ -10,7 +10,7 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async (event) => {
 	if (event.locals.user) {
 		// If logged in, redirect to protected page (adjust path)
-		throw redirect(302, '/demo/lucia');
+		throw redirect(302, '/demo/lucia/Transactions');
 	}
 	return {};
 };
@@ -48,7 +48,7 @@ export const actions: Actions = {
 		const session = await auth.createSession(sessionToken, existingUser.id);
 		auth.setSessionTokenCookie(event, sessionToken, session.expiresAt);
 
-		throw redirect(302, '/demo/lucia');
+		throw redirect(302, '/demo/lucia/Transactions');
 	},
 	register: async (event) => {
 		const formData = await event.request.formData();
@@ -77,7 +77,7 @@ export const actions: Actions = {
 			const session = await auth.createSession(sessionToken, userId);
 			auth.setSessionTokenCookie(event, sessionToken, session.expiresAt);
 
-			throw redirect(302, '/demo/lucia');
+			throw redirect(302, '/demo/lucia/Transactions');
 		} catch {
 			return fail(500, { message: 'An error has occurred' });
 		}
